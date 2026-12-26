@@ -8,7 +8,7 @@ SPlayer-Next 的「网易云多人一起听」控制插件：让 Windows 桌面�
 
 1. 安装定制版客户端：到 [wow-233/SPlayer-Next 的 nightly 发布](https://github.com/wow-233/SPlayer-Next/releases/tag/nightly) 下载 `x64-setup.exe` 安装（自带一起听宿主扩展），并在「设置 → 更新通道」选择 **nightly**，此后客户端内即可一键更新。
 2. 下载本插件：打开 SPlayer-Next 的「多人一起听」页面，未安装插件时会看到引导卡片，点击**下载插件**直达本仓库 [releases](https://github.com/wow-233/splayer-netease-together/releases)；也可以手动下载 `netease-listen-together.js`。
-3. 在「设置 → 插件管理 → 本地导入」选择插件文件，允许「网易云 / 控制 / 联网 / 界面」权限；已安装的插件之后会在插件管理里提示新版本。
+3. 在「设置 → 插件管理 → 本地导入」选择插件文件，允许「网易云 / 控制 / 联网 / 界面」权限。若之前手动安装过 1.3.5，直接导入 1.3.6 即可覆盖旧版，无需先卸载。1.3.6 起脚本自带更新地址，后续可在插件管理里检查更新。
 4. 播放网易云在线歌曲，从侧边栏或播放器进入「多人一起听」，创建房间或粘贴手机端多人邀请链接。
 
 安装包由 GitHub Actions 从公开源码构建，不包含发布者的 `UserData` 或登录信息。此版本为体验版，双设备互通仍需实际验证。
@@ -24,7 +24,7 @@ SPlayer-Next 的「网易云多人一起听」控制插件：让 Windows 桌面�
 
 当前本地适配宿主保留了新版官方的 **Host API 5**；本插件声明的 `@apiLevel 4` 是最低要求，可以继续使用，不需要降低宿主 API 级别。下方 API 4 是最初引入一起听扩展时的版本。
 
-适配位于 [wow-233/SPlayer-Next 的 `feat/netease-listen-together-local` 分支](https://github.com/wow-233/SPlayer-Next/tree/feat/netease-listen-together-local)（已推送），客户端每日通过 GitHub Actions 自动与上游 `SPlayer-Dev/SPlayer-Next` 同步并发布 `nightly` 安装包，插件与宿主随之一键更新。**官方原版仍不能只导入本插件就获得多人一起听功能**，直接安装官方更新会失去此宿主扩展。
+适配位于 [wow-233/SPlayer-Next 的 `feat/netease-listen-together-local` 分支](https://github.com/wow-233/SPlayer-Next/tree/feat/netease-listen-together-local)。GitHub Actions 定时同步上游 `SPlayer-Dev/SPlayer-Next`，有新提交时构建自用 `nightly` 安装包。主程序和插件分别更新。请保留定制版主程序，直接安装官方原版会失去一起听所需的宿主扩展。
 
 - `shared/types/plugin.ts`：`PLUGIN_GRANTS` 增加 `netease`；`HostCallMethod` 增加 `player.playTrack`、`netease.call`；`PluginPlayerApi.playTrack`；`HostApi.netease.call`。
 - `shared/defaults/plugin-api.ts`：宿主保持上游 **Host API 5**，插件 `@apiLevel 4` 向下兼容。
